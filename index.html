@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수어 숫자 연습</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="top-header">
+      <div id="timer-badge" class="timer-badge" title="남은 시간">
+        <span aria-hidden="true">⏱️</span>
+        <span id="timer-count">60</span>초
+      </div>
+      <h1>수어 숫자 연습</h1>
+      <div id="streak-badge" class="streak-badge" title="연속 정답">
+        <span class="flame" aria-hidden="true">🔥</span>
+        <span id="streak-count">0</span>
+      </div>
+    </div>
+
+    <div class="mode-row">
+      <button id="btn-webcam" class="mode-btn active" type="button">웹캠 모드</button>
+      <button id="btn-photo" class="mode-btn" type="button">사진 모드</button>
+    </div>
+
+    <div class="action-row">
+      <button id="btn-start" class="start-btn" type="button">시작</button>
+      <button id="btn-stop" class="stop-btn" type="button" disabled>중지</button>
+    </div>
+
+    <div id="photo-box" class="photo-box hidden">
+      <label for="file-input" class="file-btn">사진 선택</label>
+      <input id="file-input" type="file" accept="image/*" hidden />
+      <span id="file-name">선택된 파일 없음</span>
+    </div>
+
+    <div class="mission-card">
+      <div class="target-title">목표 숫자</div>
+      <div id="target-number" class="target-number">-</div>
+      <div class="result-box">인식 결과: <span id="result-text">-</span></div>
+    </div>
+
+    <p id="status">[시작] 버튼을 눌러주세요.</p>
+
+    <div id="preview-area">여기에 웹캠 또는 사진이 표시됩니다</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
